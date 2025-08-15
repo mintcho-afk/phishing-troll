@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Alert</title>
+    <link rel="stylesheet" href="phishing.css">
+</head>
+<body>
+    <h1 id="alert-message"></h1>
+    <script>
+        const messages = [
+    {
+        text: "Be careful with phishing links!",
+        image: "phishing-link.gif"
+    },
+    {
+        text: "Gotcha!",
+        image: "gotcha.jpg"
+    },
+    {
+        text: "You fell for it!",
+        image: "fell-for-it.gif"
+    },
+    {
+        text: "Phishing alert!",
+        image: "phishing-alert.gif"
+    },
+    {
+        text: "Don't click on suspicious links!",
+        image: "suspicious-link.gif"
+    },
+    {
+        text: "You've been warned!",
+        image: "warning-sign.gif"
+    },
+];
+
+let popupInterval;
+
+function openPopup() {
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    const popup = window.open("", "_blank", "width=600,height=400");
+    popup.document.write(`
+        <html>
+            <head>
+                <title>Phishing Alert</title>
+                <link rel="stylesheet" href="styles.css">
+            </head>
+            <body>
+                <h1>${message.text}</h1>
+                <img src="${message.image}" alt="${message.text}" style="max-width: 100%; height: auto;">
+            </body>
+        </html>
+    `);
+    popupInterval = setTimeout(openPopup, 5000);
+}
+
+openPopup();
+
+// To open the popup even after the page is closed, we'll use the `beforeunload` event
+window.addEventListener("beforeunload", () => {
+    openPopup();
+});
+    </script>
+</body>
+</html>
